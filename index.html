@@ -1658,7 +1658,8 @@ const monta=inn=>{const built=new THREE.Group();let wallMesh;
   const books=(x,y0,y1,z,mx,sd)=>{const C=['#b9775c','#e8e0d0','#48657d','#7d8f7b','#d9b27a','#5b4a44','#c9ccc8','#2f4d63'];let y=y0,i=sd;while(y<y1-2.6){const t=1.4+((i*37)%10)/9,H1=mx*(.72+((i*53)%10)/36),dp=11+((i*29)%5);box(x-dp,y,x,y+t,z,z+H1,C[(i*5+sd)%8],.002);y+=t+.15;i++}};
   lim();
   // muebles propios de pino decapado. En la pared derecha, de la ventana a la puerta: columna, cama nido y librería, con dos baldas encima; la cómoda, a continuación de la mesa
-  {const pi=P.pino,az=P.azul,F=398.7,F0=398.9,
+  {const pi=P.pino,az=P.azul,F=398.7,F0=398.9,propio=(k='propia')=>{for(const q of parts.slice(nr))REF.push([k,[q],1]);lim()}, // lo propio manda sobre las cajas de los artículos con enlace
+
     // tabla recortada paralela a la pared: puntos [metros a lo largo desde y, altura]; ocupa de x a x+t
     tabla=(pts,x,y,t,m)=>{pts=pts.map(([u,z])=>[u,Math.min(z,h-.004)]);const us=pts.map(p=>p[0]),zs=pts.map(p=>p[1]),H1=Math.max(...zs)-Math.min(...zs);if(H1<.01)return;const g=THREE_IDX(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([u,z])=>new THREE.Vector2(-u,z))),{depth:t,bevelEnabled:false}));g.rotateY(Math.PI/2);uvw(g,X(x),0,Z(y));veta(g,t,H1,Math.max(...us)-Math.min(...us));put(g,m,m4.makeTranslation(X(x),0,Z(y)))},
     // costado recortado perpendicular a la pared: puntos [metros desde la pared, altura]; ocupa de y a y+t
@@ -1673,7 +1674,7 @@ const monta=inn=>{const built=new THREE.Group();let wallMesh;
     mov(sal('1|columna',-.45,0),()=>{box(x0-1.1,a+.9,x0+.3,b-.9,.035,.595,az,.004);pomo(x0-1.1,(a+b)/2,.5,-1);cub(bx,.7,x0+.3,x0+46,a+2.2,b-2.2,.06,.2,pi);cub(bx,.7,x0+.3,x0+46,a+2.2,b-2.2,.34,.46,pi);box(x0+4,a+5,x0+40,b-5,.075,.24,manta('#8a9bab'),.04);box(x0+4,a+5,x0+24,b-5,.355,.5,mat('#e8e0d0'),.004)});
     bote(x0+8,a+6,.7,3.6,.24,P.steel,P.dark);bote(x0+11,a+15,.7,3.6,.25,P.dark,P.dark);perfil(x0+22,a+8,.7,[[0,0],[4,0],[4.1,9.5],[3.7,9.5],[3.6,1],[0,1]],P.cer);for(let i=0;i<4;i++)rod([x0+22+Math.sin(i*1.9)*.8,a+8+Math.cos(i*1.9)*.8,.72],[x0+22+Math.sin(i*1.9)*2.2,a+8+Math.cos(i*1.9)*2.2,.86],.0035,mat(['#b9775c','#48657d','#d9b27a','#2a2727'][i]));box(x0+40,a+5,x0+58,b-4,.7,.712,mat('#a9bac4'),.003)}
    // cama nido: colchón de 90 x 190 y otra cama debajo, que sale 71 cm hasta tocar casi la mesa
-   lim();{const a=59.6,b=a+1.96*S,xf=F-.97*S,dx=camAb?-52:0,m0=F-3-.9*S,sab=fab('#cfd9dd'),edr=P.edre;
+   propio();{const a=59.6,b=a+1.96*S,xf=F-.97*S,dx=camAb?-52:0,m0=F-3-.9*S,sab=fab('#cfd9dd'),edr=P.edre;
     tabla([[0,.3],...arco(1.96,.6,.2,40,.8),[1.96,.3]],F-2.4,a,.03,az);box(F-2.2,a+2,F,b-2,.27,.37,pi);
     // cabecera y piecero
     for(const [y,H1] of[[a,.5],[b-2.8,.62]]){box(xf,y,xf+5.4,y+2.8,.004,H1-.02,pi,.006);box(F-5,y,F-2.4,y+2.8,.004,H1-.02,pi,.004);box(xf-.7,y-.1,F-2.4,y+2.9,H1-.05,H1,pi,.012);box(xf+5.4,y+.6,F-5,y+2.2,.12,H1>.6?.42:H1-.05,pi,.003)}
@@ -1685,7 +1686,7 @@ const monta=inn=>{const built=new THREE.Group();let wallMesh;
     // la de abajo: dos frentes que parecen cajones pero son una sola pieza
     const p=a+3.2,q=b-3.2,m=(p+q)/2,x=xf+.7+dx,xb=x+.9*S;plafon(x,p,m-.1,.03,.262,3.4);plafon(x,m+.1,q,.03,.262,3.4);for(const y of[(p+m)/2,(m+q)/2])pomo(x+.1,y,.146,-1);
     for(const y of[p,q-1.4])box(x+1.6,y,xb,y+1.4,.04,.16,pi);box(xb-1.4,p+1.4,xb,q-1.4,.04,.16,pi);box(x+1.6,p+1.4,xb-1.4,q-1.4,.05,.07,pi);box(x+1.9,p+1.8,xb-1.6,q-1.8,.071,camAb?.255:.24,sab,.035);
-    if(camAb)box(x+3,p+3,x+49,p+27,.24,.35,manta('#e3e0d8'),.05,[.03,.004])}ref('cama90');
+    if(camAb)box(x+3,p+3,x+49,p+27,.24,.35,manta('#e3e0d8'),.05,[.03,.004])}propio('cama90');
    // dos baldas con trasera azul curvada
    const balda=(y,w,z,al)=>{const e=y+w*S;costado([[0,-.045],[.19,-.045],[.215,-.025],[.215,.05],[.155,.085],[.13,.15],[.09,.175],[0,.175]],y,.024,z);costado([[0,-.045],[.19,-.045],[.215,-.025],[.215,.05],[.155,.085],[.13,.15],[.09,.175],[0,.175]],e-.024*S,.024,z);box(F0-.205*S,y+1.7,F0,e-1.7,z-.022,z,pi,.004);if(h>z+.1)tabla([[0,0+z],...arco(w-.05,z+.12,al,28,.75),[w-.05,z]],F0-1.1,y+1.8,.014,az)};
    balda(72.4,.52,1.48,.13);balda(134.8,.92,1.74,.13);
@@ -1712,7 +1713,7 @@ const monta=inn=>{const built=new THREE.Group();let wallMesh;
    {const x0=226,a=207.6,b=a+.66*S,p=a+1.8,q=b-1.8,xf=x0+.375*S;box(x0,a,x0+.4*S+.6,b,1.09,1.12,pi,.01);for(const y of[p,q-1.6])box(x0,y,xf,y+1.6,.004,1.09,pi,.002);box(x0,p+1.6,x0+.8,q-1.6,.06,1.09,pi);box(xf-1.6,p+1.6,xf-.4,q-1.6,.03,.1,pi);box(xf-1.4,p+1.6,xf,q-1.6,1.062,1.09,pi);
     for(let i=0;i<6;i++){const z=.1+i*.161;box(xf-1.4,p+1.6,xf,q-1.6,z-.012,z+.006,pi);mov(sal('1|comoda'+i,.26,0),()=>{box(xf-.4,p+1.9,xf+1,q-1.9,z+.008,z+.147,az,.004);for(const y of[p+9,q-9])pomo(xf+1,y,z+.08,1);cub(bx,.7,x0+2,xf-.4,p+2.4,q-2.4,z+.014,z+.12,pi);box(x0+4,p+5,xf-3,q-5,z+.026,z+.1,manta(['#8a9bab','#e6dfd2','#7d8f80','#cdbfa6','#48657d','#d5cfc4'][i]),.03)})}
     const z=1.12;box(x0+2.4,a+7,x0+3.6,a+21,z,z+.2,mat('#b98a55'),.004);box(x0+3.6,a+8.6,x0+3.8,a+19.4,z+.02,z+.18,mat('#b9c3c4'));bote(x0+13,a+33,z,3.5,.28,P.lacq,P.lacq);bote(x0+15,a+6,z,3.6,.19,mat('#dfe4e0'),mat('#274a3f'))}
-   lim()}
+   propio()}
   if(dorR)box(DOR[0],DOR[1],DOR[2],DOR[3],.006,.018,fab('#d9cfbd'),.004);
   // Cuadros
   lim();for(const [k,x,d,y,z,w,t,m,o] of[['nazare',19,1,151,1.5,.5,.7,lz.nazare,1],['sena',406,1,159,1.2,1.18,.78,lz.sena,0]])if(h>z+t){const X1=x+d*1.7,f=w*S/2;box(Math.min(x,X1),y-f,Math.max(x,X1),y+f,z,z+t,o?mat('#b98a55'):mat('#2b2722'),.002);const g=new THREE.PlaneGeometry(w-.02,t-.02);g.rotateY(d*Math.PI/2);put(g,m,m4.makeTranslation(X(X1+d*.12),z+t/2,Z(y)));ref(k)}
@@ -2014,7 +2015,7 @@ const C=fab('#cfc6b8'),y=4.4;mov(sal('2|escr',0,.32),()=>{box(c-15.2,y+22,c+15.2
   // cuadros del pasillo: BLODFLÄDER 40 x 50, PJÄTTERYD 140 x 56 y PJÄTTERYD 50 x 70
   if(h>1.95)for(const [k,c,w,t,m,o] of[['pajaros',500,.42,.52,2,1],['marea',410,1.4,.56,0,0],['luna',318,.5,.7,1,0]]){const f=w*S/2,z=1.52,q=374.1+.028*S;box(c-f,374.1,c+f,q,z-t/2,z+t/2,o?mat('#b98a55'):P.trim,.002);const e=o?.02:0,g=new THREE.PlaneGeometry(w-e,t-e);put(g,cuadros[m],m4.makeTranslation(X(c),z,Z(q+.12)));ref(k)}}
  if(inn)ocupa([...parts.slice(nA,nB),...parts.slice(nR)]);
- const hit=REF.map(([k,l])=>{const b=new THREE.Box3();for(const q of l){q[0].computeBoundingBox();b.union(q[0].boundingBox)}if(b.isEmpty())return null;b.expandByScalar(.012);const t=b.getSize(new THREE.Vector3());return{k,b,v:t.x*t.y*t.z}}).filter(Boolean);
+ const hit=REF.map(([k,l,pr])=>{const b=new THREE.Box3();for(const q of l){q[0].computeBoundingBox();b.union(q[0].boundingBox)}if(b.isEmpty())return null;b.expandByScalar(pr?.004:.012);const t=b.getSize(new THREE.Vector3());return{k,b,v:t.x*t.y*t.z-(pr?1e4:0)}}).filter(Boolean);
  built.userData.hit=hit;built.userData.mv=MV;built.add(merge(parts));for(const o of MV)if(abi.has(o.id))posa(o,1);
  const dy=h+.02;if($('dim').checked&&!inn){const p=[];for(const [a,b,c,d] of DIMS){p.push(X(a),dy,Z(b),X(c),dy,Z(d));const t=b===d;for(const [x,y] of[[a,b],[c,d]])p.push(X(x-(t?0:4)),dy,Z(y-(t?4:0)),X(x+(t?0:4)),dy,Z(y+(t?4:0)))}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const l=new THREE.LineSegments(g,dimM);l.renderOrder=5;built.add(l)}
@@ -2137,9 +2138,9 @@ oP.el.onclick=e=>{if(e.target.closest('button')){plaCambia();oP.el.lastChild.foc
 oV.el.onclick=e=>{if(e.target.closest('button')){vitCambia();oV.el.lastChild.focus()}};
 // ¿Qué rótulo o mueble hay bajo el dedo? Los rótulos dejan pasar el arrastre, así que se miran aquí
 const dentroDe=(el,x,y,g=0)=>{const r=el.getBoundingClientRect();return x>=r.left-g&&x<=r.right+g&&y>=r.top-g&&y<=r.bottom+g};
-const enRotulo=(x,y)=>{if(!$('precio').checked||!$('fur').checked)return null;for(const o of IKEA)if(o.w&&o.el.style.visibility!=='hidden'){if((o.vit||o===oP||o===oC||o===oA||o===oD)&&dentroDe(o.el.lastChild,x,y,7))return o.vit?vitCambia:o===oP?plaCambia:o===oC?cabCambia:o===oD?dorCambia:alfCambia;if(dentroDe(o.el,x,y,2))return o.k}return null};
+const NADA=()=>{},enRotulo=(x,y)=>{if(!$('precio').checked||!$('fur').checked)return null;for(const o of IKEA)if(o.w&&o.el.style.visibility!=='hidden'){if((o.vit||o===oP||o===oC||o===oA||o===oD)&&dentroDe(o.el.lastChild,x,y,7))return o.vit?vitCambia:o===oP?plaCambia:o===oC?cabCambia:o===oD?dorCambia:alfCambia;if(dentroDe(o.el,x,y,2))return o.k||NADA}return null};
 const enMueble=()=>{if(!$('fur').checked)return null;const f=ray.intersectObjects(floors,false)[0];
- for(const h of ray.intersectObject(built,true)){if(!h.object.isMesh)continue;if(f&&f.distance<h.distance)return null;let m=null;for(const o of built.userData.hit)if((o.k!=='fejka'||h.object.material===P.leaf)&&(o.k!=='cabecero'||h.point.x<X(24.2)||h.point.y>.735)&&o.b.containsPoint(h.point)&&(!m||o.v<m.v))m=o;if(m)return m.k;if(!h.object.material.transparent)return null}return null};
+ for(const h of ray.intersectObject(built,true)){if(!h.object.isMesh)continue;if(f&&f.distance<h.distance)return null;let m=null;for(const o of built.userData.hit)if((o.k!=='fejka'||h.object.material===P.leaf)&&(o.k!=='cabecero'||h.point.x<X(24.2)||h.point.y>.735)&&o.b.containsPoint(h.point)&&(!m||o.v<m.v))m=o;if(m)return m.k==='propia'?null:m.k;if(!h.object.material.transparent)return null}return null};
 // ¿toca la alfombra, o el suelo donde iría? En la maqueta, solo con su estancia ya elegida, para que el primer toque siga eligiendo la estancia
 const enAlf=()=>{if(!$('fur').checked||mode!=='interior'&&sel!==2&&sel!==0)return false;const f=ray.intersectObjects(floors,false)[0];if(!f)return false;const h=ray.intersectObject(built,true).find(o=>o.object.isMesh&&!o.object.material.transparent),p=h&&h.distance<f.distance?h.point:f.point;
  const en=A=>p.y<.03&&p.x>X(A[0])&&p.x<X(A[2])&&p.z>Z(A[1])&&p.z<Z(A[3]);return(mode==='interior'||sel===2)&&en(ALF)?alfCambia:(mode==='interior'||sel===0)&&en(DOR)?dorCambia:false};
@@ -2151,7 +2152,7 @@ const vitCaja=new THREE.Box3(),vitP=new THREE.Vector3(),enVit=tapado=>{if(!$('fu
 let down=null,tMata=-1e4,tMira=0;const ray=new THREE.Raycaster();
 R.domElement.addEventListener('pointerdown',e=>{down=e.isPrimary?[e.clientX,e.clientY]:null;tween=null;frena();Pas.cy=Pas.cp=0;Pas.hold=true;[Pas.oy,Pas.op]=mirada()});
 for(const k of['pointerup','pointercancel'])R.domElement.addEventListener(k,()=>{Pas.hold=false});
-if(!touch)R.domElement.addEventListener('pointermove',e=>{if(e.buttons||performance.now()-tMira<90)return;tMira=performance.now();const b=v.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);R.domElement.style.cursor=enRotulo(e.clientX,e.clientY)||enVit(true)||enMovil()||enMueble()||enAlf()?'pointer':''});
+if(!touch)R.domElement.addEventListener('pointermove',e=>{if(e.buttons||performance.now()-tMira<90)return;tMira=performance.now();const b=v.getBoundingClientRect();ray.setFromCamera(new THREE.Vector2((e.clientX-b.left)/b.width*2-1,1-(e.clientY-b.top)/b.height*2),cam);const ro=enRotulo(e.clientX,e.clientY);R.domElement.style.cursor=ro===NADA?'':ro||enVit(true)||enMovil()||enMueble()||enAlf()?'pointer':''});
 // deja el camino en curso y conserva la velocidad, para frenar suave
 const frena=()=>{const g=Pas.path;if(g){Pas.vx=(g.dx||0)*g.v;Pas.vz=(g.dz||0)*g.v;Pas.sw=0;Pas.path=null}};
 R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const b=v.getBoundingClientRect();
